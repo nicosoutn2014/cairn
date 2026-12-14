@@ -1,0 +1,23 @@
+{
+  "id": "parallel-disjoint",
+  "tasks": [
+    {
+      "id": "write-a",
+      "deps": [],
+      "argv": ["node", "scripts/write-side.mjs", "a"],
+      "writes": ["a"],
+      "outputs": ["a/out.txt"],
+      "retries": 0,
+      "reconciliation": "block"
+    },
+    {
+      "id": "write-b",
+      "deps": [],
+      "argv": ["node", "scripts/write-side.mjs", "b"],
+      "writes": ["b"],
+      "outputs": ["b/out.txt"],
+      "retries": 0,
+      "reconciliation": "block"
+    }
+  ]
+}

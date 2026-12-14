@@ -1,0 +1,15 @@
+{
+  "id": "witness-commit",
+  "tasks": [
+    {
+      "id": "commit",
+      "deps": [],
+      "argv": ["node", "scripts/witness.mjs"],
+      "writes": ["build"],
+      "outputs": ["build/out.txt"],
+      "retries": 0,
+      "reconciliation": "accept_witness",
+      "witness": { "path": "build/witness.json" }
+    }
+  ]
+}

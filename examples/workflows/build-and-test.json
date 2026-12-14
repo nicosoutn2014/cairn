@@ -1,0 +1,24 @@
+{
+  "id": "build-and-test",
+  "tasks": [
+    {
+      "id": "compile",
+      "deps": [],
+      "argv": ["node", "scripts/compile.mjs"],
+      "writes": ["build"],
+      "outputs": ["build/out.txt"],
+      "retries": 0,
+      "reconciliation": "block"
+    },
+    {
+      "id": "test",
+      "deps": ["compile"],
+      "argv": ["node", "scripts/test.mjs"],
+      "writes": ["build/test-result.txt"],
+      "reads": ["build/out.txt"],
+      "outputs": ["build/test-result.txt"],
+      "retries": 0,
+      "reconciliation": "block"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "cairn",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-first durable workflow engine with crash recovery.",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@11.18.0",
+  "scripts": {
+    "test": "pnpm -r --if-present test",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "cairn": "node packages/engine/src/cli.ts",
+    "dev:ui": "pnpm --filter @cairn/ui dev"
+  }
+}
